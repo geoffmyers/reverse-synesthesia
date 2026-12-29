@@ -1,0 +1,175 @@
+{
+  "analysis": {
+    "width": 64,
+    "height": 48,
+    "fps": 30
+  },
+  "display": {
+    "width": 640,
+    "height": 480
+  },
+  "noteNames": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"],
+  "scales": {
+    "major": { "label": "Major (Ionian)", "steps": [0, 2, 4, 5, 7, 9, 11] },
+    "natural_minor": { "label": "Natural minor (Aeolian)", "steps": [0, 2, 3, 5, 7, 8, 10] },
+    "harmonic_minor": { "label": "Harmonic minor", "steps": [0, 2, 3, 5, 7, 8, 11] },
+    "dorian": { "label": "Dorian", "steps": [0, 2, 3, 5, 7, 9, 10] },
+    "phrygian": { "label": "Phrygian", "steps": [0, 1, 3, 5, 7, 8, 10] },
+    "lydian": { "label": "Lydian", "steps": [0, 2, 4, 6, 7, 9, 11] },
+    "mixolydian": { "label": "Mixolydian", "steps": [0, 2, 4, 5, 7, 9, 10] },
+    "major_pentatonic": { "label": "Major pentatonic", "steps": [0, 2, 4, 7, 9] },
+    "minor_pentatonic": { "label": "Minor pentatonic", "steps": [0, 3, 5, 7, 10] },
+    "blues": { "label": "Blues", "steps": [0, 3, 5, 6, 7, 10] },
+    "whole_tone": { "label": "Whole tone", "steps": [0, 2, 4, 6, 8, 10] },
+    "hirajoshi": { "label": "Hirajoshi", "steps": [0, 2, 3, 7, 8] },
+    "in_sen": { "label": "In sen", "steps": [0, 1, 5, 7, 10] },
+    "chromatic": { "label": "Chromatic", "steps": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }
+  },
+  "quantizeModes": {
+    "scale": "Scale",
+    "chromatic": "Chromatic (12-TET)",
+    "off": "Off (continuous / microtonal)"
+  },
+  "hueMappings": {
+    "scriabin": {
+      "label": "Scriabin (circle of fifths)",
+      "description": "Hue walks the circle of fifths, as in Scriabin's clavier a lumieres: red C, orange G, yellow D, green A, blue E...",
+      "pitchClasses": [0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10, 5]
+    },
+    "spectrum": {
+      "label": "Spectrum (hue = chromatic)",
+      "description": "Hue climbs the chromatic scale: red C through violet B. Continuous in unquantized mode."
+    }
+  },
+  "mapSources": {
+    "hue": "Hue",
+    "saturation": "Saturation",
+    "brightness": "Brightness",
+    "position": "Position (mode's pitch axis)",
+    "height": "Height in frame",
+    "strength": "Mode intensity (vividness, motion, contrast)",
+    "none": "None (range spans octaves)",
+    "fixed": "Fixed"
+  },
+  "mapTargets": {
+    "pitch": ["hue", "saturation", "brightness", "position", "height"],
+    "octave": ["none", "brightness", "saturation", "hue", "position", "height"],
+    "velocity": ["saturation", "brightness", "hue", "strength", "position", "height", "fixed"]
+  },
+  "modes": {
+    "color": {
+      "label": "Color voices",
+      "description": "The frame is split into vertical strips, one voice each. A strip's hue picks the pitch class, its brightness the octave, its saturation the loudness; grey strips are silent.",
+      "mapping": { "pitch": "hue", "octave": "brightness", "velocity": "strength" },
+      "behaviour": "hold"
+    },
+    "motion": {
+      "label": "Motion keys",
+      "description": "An air piano laid across the frame: movement in a column plays that column's note, left low to right high. Hold still and the notes release.",
+      "mapping": { "pitch": "position", "octave": "none", "velocity": "strength" },
+      "behaviour": "hold"
+    },
+    "center": {
+      "label": "Center sample",
+      "description": "Averages the color of the patch at the middle of the frame (size it with Sample size) and plays it as one note: hue picks the pitch class, brightness the octave, saturation the loudness. A grey patch is silent. Always monophonic.",
+      "mapping": { "pitch": "hue", "octave": "brightness", "velocity": "saturation" },
+      "behaviour": "hold",
+      "monophonic": true
+    },
+    "centroid": {
+      "label": "Light theremin",
+      "description": "Follows the brightest spot (a phone torch works well): left to right is pitch, height is loudness and filter.",
+      "mapping": { "pitch": "position", "octave": "none", "velocity": "height" },
+      "behaviour": "hold",
+      "monophonic": true
+    },
+    "scanner": {
+      "label": "Scanner sequencer",
+      "description": "A playhead sweeps across the frame in time; bright or colorful regions in the current column are notes, top high and bottom low. The image is the piano roll.",
+      "mapping": { "pitch": "position", "octave": "none", "velocity": "strength" },
+      "behaviour": "step"
+    }
+  },
+  "arpPatterns": {
+    "up": "Up",
+    "down": "Down",
+    "updown": "Up-down",
+    "random": "Random",
+    "order": "As played"
+  },
+  "divisions": {
+    "4": "1/4",
+    "8": "1/8",
+    "12": "1/8 triplet",
+    "16": "1/16",
+    "24": "1/16 triplet",
+    "32": "1/32"
+  },
+  "waveforms": {
+    "sawtooth": "Saw",
+    "square": "Square",
+    "triangle": "Triangle",
+    "sine": "Sine"
+  },
+  "midi": {
+    "pitchBendRangeSemitones": 2,
+    "clockTicksPerQuarter": 24,
+    "cc": {
+      "brightness": 74,
+      "motion": 1,
+      "saturation": 71,
+      "hue": 16
+    }
+  },
+  "inputRoles": {
+    "off": "Ignore MIDI input",
+    "constrain": "Held keys become the scale",
+    "root": "Last key pressed sets the root"
+  },
+  "defaults": {
+    "source": "camera",
+    "mirror": true,
+    "mode": "color",
+    "columns": 6,
+    "gridRows": 12,
+    "sampleSize": 0.15,
+    "threshold": 0.18,
+    "hueMapping": "scriabin",
+    "mapPitch": "auto",
+    "mapOctave": "auto",
+    "mapVelocity": "auto",
+    "stableMs": 120,
+    "lowNote": 48,
+    "highNote": 84,
+    "quantize": "scale",
+    "root": 0,
+    "scale": "minor_pentatonic",
+    "polyphony": "poly",
+    "maxVoices": 6,
+    "arpOn": false,
+    "arpPattern": "updown",
+    "arpOctaves": 1,
+    "bpm": 110,
+    "division": 16,
+    "gate": 0.6,
+    "clockSource": "internal",
+    "synthOn": true,
+    "waveform": "sawtooth",
+    "attack": 0.02,
+    "release": 0.35,
+    "cutoff": 2400,
+    "resonance": 4,
+    "filterMod": 0.6,
+    "glide": 0,
+    "delayMix": 0.25,
+    "volume": 0.5,
+    "midiOn": false,
+    "midiChannel": 1,
+    "sendCC": true,
+    "inputRole": "off"
+  },
+  "limits": {
+    "synthVoices": 16,
+    "scannerSteps": 16
+  }
+}
