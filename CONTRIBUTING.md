@@ -34,7 +34,7 @@ Every local file a page refers to exists, every script (inline or not) parses, a
 npm test
 ```
 
-**browser smoke test** (Node.js 22 with Playwright's Chromium, under a virtual display, from the repository root):
+**browser smoke test** (Node.js 26 with Playwright 1.66's Chromium, under a virtual display, from the repository root):
 
 ```bash
 npm ci

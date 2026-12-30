@@ -10,6 +10,6 @@
     "smoke": "node tests/smoke.mjs"
   },
   "devDependencies": {
-    "playwright-core": "1.58.2"
+    "playwright-core": "1.66.1"
   }
 }
